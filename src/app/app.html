@@ -1,2 +1,132 @@
-<app-navbar></app-navbar>
-<app-experience></app-experience>
+<a class="skip-link" href="#main">{{ locale.text().skip }}</a>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="#top" (click)="closeMenu()" aria-label="Avinash Gara, home">
+      <span class="brand-mark" aria-hidden="true">AG<span>.</span></span>
+      <span>Avinash Gara</span>
+    </a>
+    <button class="menu-toggle" type="button" (click)="menuOpen.set(!menuOpen())"
+      [attr.aria-expanded]="menuOpen()" aria-controls="site-nav">
+      {{ menuOpen() ? locale.text().close : locale.text().menu }}
+    </button>
+    <nav id="site-nav" [attr.aria-label]="locale.text().navigation" [class.open]="menuOpen()">
+      @for (section of sections(); track section.id) {
+        <a [href]="'#' + section.id" (click)="closeMenu()">{{ section.label }}</a>
+      }
+    </nav>
+    <select class="language-select" [attr.aria-label]="locale.text().language" [value]="locale.language()" (change)="locale.change($event)">
+      <option value="en">EN</option><option value="fr">FR</option><option value="de">DE</option>
+    </select>
+    <button class="theme-toggle" type="button" (click)="theme.toggleTheme()"
+      [attr.aria-label]="theme.isDark() ? locale.text().light : locale.text().dark"
+      [attr.title]="theme.isDark() ? locale.text().light : locale.text().dark">
+      @if (theme.isDark()) {
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg>
+      } @else {
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"/></svg>
+      }
+    </button>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="shell hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> Avinash Gara · Hyderabad, India</p>
+        <h1 id="hero-title">{{ locale.text().headline }} <em>{{ locale.text().touch }}</em></h1>
+        <p class="hero-description">{{ locale.text().intro }}</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#projects">{{ locale.text().explore }} <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" [href]="'mailto:' + resume.personalInfo().email">{{ locale.text().reach }} <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="hero-links">
+          <span>{{ locale.text().find }}</span>
+          <a href="https://www.linkedin.com/in/avinash-gara-b6a80a9b/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span><span class="sr-only"> ({{ locale.text().tab }})</span></a>
+          <a href="https://github.com/Avinash-12345" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span><span class="sr-only"> ({{ locale.text().tab }})</span></a>
+        </div>
+      </div>
+      <div class="portrait-art">
+        <div class="art-lines" aria-hidden="true"></div>
+        <div class="portrait-frame"><img src="avi.jpg" alt="Portrait of Avinash Gara" width="321" height="240" fetchpriority="high"></div>
+        <div class="art-caption"><span>01 / PROFILE</span><span aria-hidden="true">✳</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="work-section section" id="projects" aria-labelledby="work-title">
+    <div class="shell">
+      <div class="section-heading">
+        <div><p class="kicker">01 / {{ locale.text().selected }}</p><h2 id="work-title">{{ locale.text().projects }}</h2></div>
+        <p class="heading-note">{{ locale.text().projectNote }}</p>
+      </div>
+      <div class="project-grid">
+        @for (project of resume.projects(); track project.name; let i = $index) {
+          <article lang="en" class="project-card" [class.featured]="i === 0">
+            <div class="card-meta"><span>{{ locale.text().project }} {{ (i + 1).toString().padStart(2, '0') }}</span>@if (project.duration) { <span class="duration">{{ project.duration }}</span> }</div>
+            <h3>{{ project.name }}</h3>
+            <p>{{ project.description }}</p>
+            <ul class="tags" [attr.aria-label]="locale.text().technologies">
+              @for (tech of project.technologies; track tech) { <li>{{ tech }}</li> }
+            </ul>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="shell about-grid">
+      <div><p class="kicker">02 / {{ locale.text().about }}</p><h2 id="about-title">{{ locale.text().aboutTitle }}</h2></div>
+      <div class="about-content">
+        <p>{{ locale.text().bio }}</p>
+        <p>{{ locale.text().bioMore }}</p>
+        <div class="stats">
+          <div><strong>{{ resume.experienceYears() }}</strong><span>{{ locale.text().years }}</span></div>
+          <div><strong>{{ resume.totalProjects() }}</strong><span>{{ locale.text().featured }}</span></div>
+          <div><strong>{{ resume.experiences().length }}</strong><span>{{ locale.text().companies }}</span></div>
+        </div>
+        <h3>{{ locale.text().tools }}</h3>
+        <ul class="tags skill-tags" [attr.aria-label]="locale.text().skills">
+          @for (skill of resume.skills(); track skill) { <li>{{ skill }}</li> }
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="section experience-section" id="experience" aria-labelledby="experience-title">
+    <div class="shell">
+      <p class="kicker">03 / {{ locale.text().career }}</p><h2 id="experience-title">{{ locale.text().experience }}</h2>
+      <div class="timeline">
+        @for (job of resume.experiences(); track job.company) {
+          <article class="job" lang="en">
+            <p class="period">{{ job.period }}</p>
+            <div><h3>{{ job.role }}</h3><p class="company">{{ job.company }}</p>
+              <ul>@for (highlight of job.highlights; track highlight) { <li>{{ highlight }}</li> }</ul>
+            </div>
+          </article>
+        }
+      </div>
+      <div class="education" lang="en">
+        <h3>{{ locale.text().education }}</h3>
+        @for (item of resume.education(); track item.degree) {
+          <p><strong>{{ item.degree }}</strong> · {{ item.institution }} · {{ item.year }}</p>
+        }
+        @for (item of resume.certifications(); track item.name) {
+          <p><strong>{{ item.name }}</strong> · {{ item.provider }}</p>
+        }
+      </div>
+    </div>
+  </section>
+  <section class="section github-section" id="github" lang="en" aria-labelledby="github-title">
+    <div class="shell">
+      <p class="kicker">GitHub</p><h2 id="github-title">Open-source activity</h2>
+      <app-github-activity />
+    </div>
+  </section>
+  <section class="contact-section section" id="contact" aria-labelledby="contact-title">
+    <div class="shell contact-inner">
+      <div><p class="kicker">04 / {{ locale.text().contact }}</p><h2 id="contact-title">{{ locale.text().talk }}</h2>
+        <p>{{ locale.text().contactNote }}</p>
+      </div>
+      <a class="button contact-button" [href]="'mailto:' + resume.personalInfo().email">{{ resume.personalInfo().email }} <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</main>
+<footer><div class="shell footer-inner"><span>© Avinash Gara</span><a href="#top">{{ locale.text().top }} ↑</a></div></footer>

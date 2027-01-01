@@ -68,6 +68,13 @@ export class ResumeService {
       technologies: ['Angular 21', 'TypeScript', 'NX Monorepo', 'Vitest', 'SonarQube', 'Python'],
     },
     {
+      name: 'CliniSvara Hospital AI Voice Dashboard',
+      duration: '',
+      description:
+        'An Angular hospital administration dashboard for an AI receptionist. It brings together doctor availability, appointments, call logs, hospital settings, and AI agent configuration, with a conversation interface for testing receptionist responses.',
+      technologies: ['Angular 19', 'Angular Material', 'TypeScript', 'RxJS'],
+    },
+    {
       name: 'Revolutiones',
       duration: '3 Months',
       description:

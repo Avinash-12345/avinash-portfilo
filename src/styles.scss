@@ -1,23 +1,49 @@
-/* src/styles.scss */
-
-:root, [data-bs-theme="light"] {
-  --text-color: #212529;
-  --bg-color: #ffffff;
-  --accent-color: #0d6efd;
+:root {
+  color-scheme: light;
+  --page: #f8f7f2;
+  --surface: #fffefa;
+  --ink: #172c29;
+  --muted: #52645e;
+  --accent: #17664f;
+  --accent-soft: #e1eee5;
+  --line: #d6ded5;
+  --band: #eff1e9;
+  --hero-art: #c9e0d0;
+  --contact: #164b3c;
 }
-
-[data-bs-theme="dark"] {
-  --text-color: #f8f9fa;
-  --bg-color: #121212;
-  --accent-color: #375a7f;
+:root[data-bs-theme='dark'] {
+  color-scheme: dark;
+  --page: #17221f;
+  --surface: #202e29;
+  --ink: #edf3e9;
+  --muted: #b7c8bc;
+  --accent: #8cdbb1;
+  --accent-soft: #294438;
+  --line: #3c5046;
+  --band: #1c2923;
+  --hero-art: #315644;
+  --contact: #164b3c;
 }
-
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 body {
-  background-color: var(--bg-color);
-  color: var(--text-color);
-  transition: background-color 0.3s ease, color 0.3s ease;
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 80px; /* Prevents navbar from covering section titles */
+a { color: inherit; }
+button { font: inherit; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+::selection { background: #b8dfc6; color: #172c29; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
